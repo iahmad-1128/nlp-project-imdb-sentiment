@@ -187,6 +187,25 @@ embedding = vectorize_document("A raw movie review", "fasttext", artifacts)
 
 Supported representation names are `bow`, `tfidf`, `unigram`, `bigram`, `trigram`, `cbow`, `skipgram`, and `fasttext`. Count and TF-IDF representations return sparse matrices; embedding representations return mean word vectors. Word2Vec ignores OOV tokens; fastText builds vectors from character n-grams.
 
+## Assignment 3: Neural Network Models
+
+Assignment 3 uses the cleaned Assignment 1 dataset and the saved Assignment 2 CBOW model. The shared data preparation creates one stratified 70/15/15 train/validation/test split (seed 42), the common frozen embedding matrix, mean-pooled document vectors, and padded token sequences. It removes empty or missing rows, keeps one copy of same-label exact duplicates, and removes texts with conflicting labels. Model selection uses validation data; the test split is not used by Part 1.
+
+On Windows, install the CPU build of PyTorch into the active virtual environment, then install the remaining project dependencies:
+
+```powershell
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install -r requirements.txt
+```
+
+Run the Part 1 preparation and ANN training from the project root:
+
+```bash
+python -m Assignment3.member1
+```
+
+The shared inputs, configuration, saved ANN checkpoint, validation history, and training curves are written under `models/assignment3/`. Model and dataset files stay local because `models/` and `data/` are ignored by Git. Part 2 should import `load_prepared()` from `Assignment3.member1` and the same `embedding_matrix.npy`, `label_mapping.json`, and saved split indices in `prepared_data.npz` for the Simple RNN and LSTM.
+
 ## 7. Output
 
 The cleaning script generates:
