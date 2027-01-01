@@ -3,20 +3,18 @@
 from __future__ import annotations
 
 import argparse
-import math
 from pathlib import Path
 from typing import Any
 
 import joblib
 import numpy as np
 import pandas as pd
-import nltk
-from nltk.corpus import stopwords, wordnet
-from nltk.stem import WordNetLemmatizer
-import re
-import unicodedata
 from gensim.models import FastText, Word2Vec
 from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
+try:  # Package import for `python -m`; local import for `python scripts/representations.py`.
+    from scripts.text_preprocessing import clean_text
+except ModuleNotFoundError:
+    from text_preprocessing import clean_text
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -27,33 +25,6 @@ WINDOW = 5
 MIN_COUNT = 2
 EPOCHS = 10
 SEED = 42
-
-
-def clean_text(text: str) -> str:
-    """Apply the Assignment 1 cleaning steps to a new raw document."""
-    for package in ("stopwords", "wordnet", "omw-1.4"):
-        try:
-            nltk.data.find(f"corpora/{package}")
-        except LookupError:
-            nltk.download(package, quiet=True)
-
-    stop_words = set(stopwords.words("english"))
-    stop_words -= {
-        "no", "not", "nor", "don't", "didn't", "doesn't", "isn't",
-        "wasn't", "weren't", "won't", "wouldn't", "couldn't",
-        "shouldn't", "can't", "cannot",
-    }
-    text = unicodedata.normalize("NFKC", str(text)).lower()
-    text = re.sub(r"<[^>]+>", "", text)
-    text = re.sub(r"https?://\S+|www\.\S+", "", text)
-    text = re.sub(r"[^\w\s'!?]", " ", text)
-    words = re.sub(r"\s+", " ", text).strip().split()
-    lemmatizer = WordNetLemmatizer()
-    return " ".join(
-        lemmatizer.lemmatize(word, wordnet.VERB)
-        for word in words
-        if word not in stop_words
-    )
 
 
 def train_and_save(data_file: Path = DATA_FILE, model_dir: Path = MODEL_DIR) -> None:

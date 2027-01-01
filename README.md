@@ -55,7 +55,11 @@ nlp-project-imdb-sentiment/
 ├── scripts/
 │   ├── load_data.py
 │   ├── clean_data.py
+│   ├── text_preprocessing.py
 │   └── representations.py
+├── Assignment3/
+│   ├── member1.py
+│   └── member2.py
 │
 ├── requirements.txt
 ├── README.md
@@ -205,6 +209,18 @@ python -m Assignment3.member1
 ```
 
 The shared inputs, configuration, saved ANN checkpoint, validation history, and training curves are written under `models/assignment3/`. Model and dataset files stay local because `models/` and `data/` are ignored by Git. Part 2 should import `load_prepared()` from `Assignment3.member1` and the same `embedding_matrix.npy`, `label_mapping.json`, and saved split indices in `prepared_data.npz` for the Simple RNN and LSTM.
+
+Member 2's script reuses those shared arrays, trains the Simple RNN and LSTM with frozen CBOW vectors and packed (PAD-masked) sequences, evaluates all three checkpoints on the same held-out test split, and writes the comparison table, class metrics, confusion matrices, error examples, and five raw-text predictions. Raw-text prediction imports `clean_text()` from the shared Assignment 1 preprocessing module. It uses CUDA when available and otherwise falls back to CPU:
+
+```bash
+python -m Assignment3.member2
+```
+
+To rerun only evaluation and prediction from existing checkpoints:
+
+```bash
+python -m Assignment3.member2 --evaluate-only
+```
 
 ## 7. Output
 
