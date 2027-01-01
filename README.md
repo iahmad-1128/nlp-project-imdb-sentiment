@@ -54,7 +54,8 @@ nlp-project-imdb-sentiment/
 │
 ├── scripts/
 │   ├── load_data.py
-│   └── clean_data.py
+│   ├── clean_data.py
+│   └── representations.py
 │
 ├── requirements.txt
 ├── README.md
@@ -162,6 +163,29 @@ Run them in this order:
 2. `notebooks/text_cleaning.ipynb`
 
 Make sure the original dataset is available inside the `data/` folder.
+
+
+## Assignment 2: Word Representations
+
+The Assignment 2 notebooks are in `Assignment2/`. They use the same `data/cleaned_imdb_dataset.csv` produced in Phase 1. The representation script fits BoW, TF-IDF, unigram, bigram, and trigram vectorizers, and trains Word2Vec CBOW, Word2Vec Skip-gram, and fastText using the same corpus. It saves artifacts locally under `models/`; the `.gitignore` excludes the dataset and model files, so a clean checkout can regenerate them.
+
+From the project root, after installing requirements and placing the cleaned dataset in `data/`, run:
+
+```bash
+python scripts/representations.py
+```
+
+The default embedding settings are vector size 100, window 5, minimum count 2, and 10 epochs; CBOW and Skip-gram differ only in `sg`. To load saved models and vectorize a raw document:
+
+```python
+from scripts.representations import load_artifacts, vectorize_document
+
+artifacts = load_artifacts()
+vector = vectorize_document("A raw movie review", "tfidf", artifacts)
+embedding = vectorize_document("A raw movie review", "fasttext", artifacts)
+```
+
+Supported representation names are `bow`, `tfidf`, `unigram`, `bigram`, `trigram`, `cbow`, `skipgram`, and `fasttext`. Count and TF-IDF representations return sparse matrices; embedding representations return mean word vectors. Word2Vec ignores OOV tokens; fastText builds vectors from character n-grams.
 
 ## 7. Output
 
